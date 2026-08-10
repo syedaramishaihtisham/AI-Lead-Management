@@ -1,0 +1,1443 @@
+{
+  "name": "AI LEAD management",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "17c2852d-bd00-4962-8458-1a0563d6764f",
+              "leftValue": "={{ $json.body.data.fields[0].value }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "4421cda0-cb1b-43f9-89e3-b1343373f0ba",
+              "leftValue": "={{ $json.body.data.fields[1].value }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "04d6ceea-ad3c-4cb4-97d5-29d728b52e36",
+              "leftValue": "= {{ $json.body.data.fields[3].value }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "0d032f9d-e1b2-4876-96d1-00479322928e",
+      "name": "validate data"
+    },
+    {
+      "parameters": {
+        "sendTo": "purposework686@gmail.com",
+        "subject": "incomplete information",
+        "emailType": "text",
+        "message": "The lead management form have receive incomplete information can not continue ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        64
+      ],
+      "id": "769c0fd4-6c61-4725-ba31-3509c46c0773",
+      "name": "Send a message",
+      "webhookId": "73f4cc1b-1408-482a-85c9-e310e98f030f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "7fKllvlXd4YeeeoO",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0BNY24U0BA",
+          "mode": "list",
+          "cachedResultName": "all-automation-task"
+        },
+        "text": "=Hi  there is a duplicate data from {{ $json.email }} can not continue further ",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        512,
+        -144
+      ],
+      "id": "d0e203e5-3b8e-47e6-9594-f56a653e498c",
+      "name": "Send a message1",
+      "webhookId": "5c754154-5f44-4395-a38c-0bd7bbbc3d34",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "StAWCKDhKZerOLu9",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "4d84f3c5-53c9-4e4b-83cd-1fdb49168f69",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -240,
+        0
+      ],
+      "id": "c12b4fce-e8b2-4368-acc9-57017817ec63",
+      "name": "Webhook",
+      "webhookId": "4d84f3c5-53c9-4e4b-83cd-1fdb49168f69"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1K2VdUCQtTFyyCF8WXVZklsmGIa3I1CsGEDc1BTKv_Qo",
+          "mode": "list",
+          "cachedResultName": "AI lead manegement",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K2VdUCQtTFyyCF8WXVZklsmGIa3I1CsGEDc1BTKv_Qo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K2VdUCQtTFyyCF8WXVZklsmGIa3I1CsGEDc1BTKv_Qo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        160,
+        -64
+      ],
+      "id": "b71092b5-98d8-4526-87cf-849768c75461",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o10OGF3i2mV3urzQ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "255ce8d3-af7c-4c95-aa9d-f065e5d00219",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "={{ $('Webhook').item.json.body.data.fields[1].value }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        336,
+        -64
+      ],
+      "id": "53ace0b4-efe4-48ce-8fa1-014adf4f3297",
+      "name": "If",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1K2VdUCQtTFyyCF8WXVZklsmGIa3I1CsGEDc1BTKv_Qo",
+          "mode": "list",
+          "cachedResultName": "AI lead manegement",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K2VdUCQtTFyyCF8WXVZklsmGIa3I1CsGEDc1BTKv_Qo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1K2VdUCQtTFyyCF8WXVZklsmGIa3I1CsGEDc1BTKv_Qo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $('Webhook').item.json.body.createdAt }}",
+            "name": "={{ $('Webhook').item.json.body.data.fields[0].value }}",
+            "email": "={{ $('Webhook').item.json.body.data.fields[1].value }}",
+            "phone ": "={{ $('Webhook').item.json.body.data.fields[2].value }}",
+            "city": "={{ $('Webhook').item.json.body.data.fields[3].value }}",
+            "company": "={{ $('Webhook').item.json.body.data.fields[4].value }}",
+            "message": "={{ $('Webhook').item.json.body.data.fields[5].value }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone ",
+              "displayName": "phone ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        512,
+        32
+      ],
+      "id": "7bd57811-4330-4ff6-8aa3-dbce9aeac806",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o10OGF3i2mV3urzQ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a sales qualification assistant.\nAnalyze this lead.\nName:\n{{$json.name}}\nCompany:\n{{$json.company}}\nMessage:\n{{$json.message}}\nReturn like this only.\nlead_type:\nRules\nInterested immediately = Hot\nInterested but wants details = Warm\nJust asking information = Cold",
+        "options": {
+          "systemMessage": "=Return like this only.\nlead_type:\nno reason just lead type"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        688,
+        32
+      ],
+      "id": "79b0f255-008b-4b62-be4d-6d89be9c9520",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        688,
+        240
+      ],
+      "id": "61f476c6-972b-42f6-acd8-1a48d820ba73",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "A434aarOdeb4O3nU",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Webhook').item.json.body.data.fields[3].value }}",
+                    "rightValue": "okara",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a7ba10bd-8ead-48ab-985c-d1ff96283bde"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "okara lead"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d452357d-a45d-47e8-a937-4c1e9ec878c8",
+                    "leftValue": "={{ $('Webhook').item.json.body.data.fields[3].value }}",
+                    "rightValue": "lahore",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "lahore lead"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "4d274a49-5ccd-44b7-80b3-44bc85073cd3",
+                    "leftValue": "={{ $('Webhook').item.json.body.data.fields[3].value }}",
+                    "rightValue": "islamabad",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "islamabad lead"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "other cities"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        976,
+        0
+      ],
+      "id": "70a21114-d1a7-46cc-9184-1d08956e929d",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "workspace": "1217179342419980",
+        "name": "=follow up with {{ $('Append row in sheet').item.json.name }}",
+        "otherProperties": {
+          "assignee": "1216351569740956",
+          "due_on": "={{ $now.plus({ days: 1 }).toISODate() }}",
+          "notes": "=sales assigend to: {{ $json.sales_person }}\nLead Type: {{ $('AI Agent').item.json.output }}\nCity: {{ $('Webhook').item.json.body.data.fields[3].value }}",
+          "projects": [
+            "1217178086210354"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        -304
+      ],
+      "id": "42e0f3e9-0701-416d-abfc-b3b53d58185a",
+      "name": "Create a task",
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "NE85rsqMUC1gzTfE",
+          "name": "Asana account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0BNY24U0BA",
+          "mode": "list",
+          "cachedResultName": "all-automation-task"
+        },
+        "text": "=assign the lead {{ $('Webhook').item.json.body.data.fields[0].value }} to a sales person ",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        1744,
+        272
+      ],
+      "id": "f4a0954a-3c92-4d4e-a9eb-27345b1b8071",
+      "name": "Send a message2",
+      "webhookId": "6fdfacdf-cea7-406e-850a-09e762a6becf",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "StAWCKDhKZerOLu9",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "workspace": "1217179342419980",
+        "name": "=follow up with {{ $('Webhook').item.json.body.data.fields[0].value }}",
+        "otherProperties": {
+          "assignee": "1217179342419968",
+          "due_on": "={{ $now.plus({ days: 1 }).toISODate() }}",
+          "notes": "=lead assigned to: {{ $json.sales_person }}\nLead Type:{{ $('AI Agent').item.json.output }}\nCity: {{ $('Webhook').item.json.body.data.fields[3].value}}",
+          "projects": [
+            "1217178086210354"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        -128
+      ],
+      "id": "a5fea448-69fc-47c5-9dd8-c6540fcb311c",
+      "name": "Create a task1",
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "NE85rsqMUC1gzTfE",
+          "name": "Asana account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "workspace": "1217179342419980",
+        "name": "=follow up with {{ $('Webhook').item.json.body.data.fields[0].value }}",
+        "otherProperties": {
+          "assignee": "1217177959005657",
+          "due_on": "={{ $now.plus({ days: 1 }).toISODate() }}",
+          "notes": "=lead assigned to:\nLead Type: {{ $('AI Agent').item.json.output }}\nCity: {{ $('Webhook').item.json.body.data.fields[3].value}}",
+          "projects": [
+            "1217178086210354"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [
+        1504,
+        48
+      ],
+      "id": "a8fca69c-83e5-4a6d-8d26-219d98f8e937",
+      "name": "Create a task2",
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "NE85rsqMUC1gzTfE",
+          "name": "Asana account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.data.fields[1].value }}",
+        "subject": "Thank you for contacting us",
+        "emailType": "text",
+        "message": "=Hi {{ $('Webhook').item.json.body.data.fields[0].value }} , Thank you for your interest.  One of our sales specialists will contact you shortly.  Regards  Sales Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2512,
+        48
+      ],
+      "id": "8934c989-1a88-4dd8-9df8-e06769deaf91",
+      "name": "Send a message3",
+      "webhookId": "0d794311-accf-411a-9711-27cb094ccffe",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "7fKllvlXd4YeeeoO",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "move",
+        "id": "={{ $json.gid }}",
+        "projectId": "1217178086210354",
+        "section": "1217178086210357"
+      },
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        -304
+      ],
+      "id": "97ae2f02-1bda-4fc5-8bb2-aa0a1c601c5f",
+      "name": "Move a task",
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "NE85rsqMUC1gzTfE",
+          "name": "Asana account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "move",
+        "id": "={{ $json.gid }}",
+        "projectId": "1217178086210354",
+        "section": "1217178086210358"
+      },
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        -128
+      ],
+      "id": "36de3a1c-d3c6-4296-8c9d-802fa615a1c6",
+      "name": "Move a task1",
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "NE85rsqMUC1gzTfE",
+          "name": "Asana account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "move",
+        "id": "={{ $json.gid }}",
+        "projectId": "1217178086210354",
+        "section": "1217178086210359"
+      },
+      "type": "n8n-nodes-base.asana",
+      "typeVersion": 1,
+      "position": [
+        1664,
+        48
+      ],
+      "id": "65ffba0e-67fa-4ae9-a4cd-2451ef26b5e9",
+      "name": "Move a task2",
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "NE85rsqMUC1gzTfE",
+          "name": "Asana account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"sales_person\": \"syeda rumi ihtisham\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1328,
+        -304
+      ],
+      "id": "4e45fa16-ae12-4dbe-a802-b90815c4422e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"sales_person\": \"work purpose\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1328,
+        -128
+      ],
+      "id": "9e7b34a9-4402-4ffa-bd5b-6bab0994e724",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"sales_person\": \"misha ihtisham\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1312,
+        48
+      ],
+      "id": "57698e8b-ab82-40b9-87e3-f34a702cc1f6",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0BN3M9N918",
+          "mode": "list",
+          "cachedResultName": "social"
+        },
+        "text": "=New Lead Assigned  \nName: {{ $('Webhook').item.json.body.data.fields[0].value }}\nLead Type:{{ $('AI Agent').item.json.output }} \nCity:{{ $('Webhook').item.json.body.data.fields[3].value }} \nAssigned To: {{ $('Edit Fields1').item.json.sales_person }}\nemail: {{ $('Create a task1').item.json.assignee.name }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        1920,
+        -128
+      ],
+      "id": "44ce7329-cdcb-4d58-bf07-8e96944f4b03",
+      "name": "Send a message4",
+      "webhookId": "361b1d45-0fd9-43df-95bb-88d1829b9d7a",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "StAWCKDhKZerOLu9",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0BN3M9N918",
+          "mode": "list",
+          "cachedResultName": "social"
+        },
+        "text": "=New Lead Assigned \nName:{{ $('Webhook').item.json.body.data.fields[0].value }}\nLead Type: {{ $('AI Agent').item.json.output }}\nCity: {{ $('Webhook').item.json.body.data.fields[3].value }}\nAssigned To: {{ $('Edit Fields').item.json.sales_person }}\nEmail: {{ $('Create a task').item.json.assignee.name }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        1904,
+        -304
+      ],
+      "id": "481069b3-d3d7-49d0-bbbe-65cd9412efad",
+      "name": "Send a message5",
+      "webhookId": "53fec555-cc90-47a9-b517-c5ffff4019f7",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "StAWCKDhKZerOLu9",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0BN3M9N918",
+          "mode": "list",
+          "cachedResultName": "social"
+        },
+        "text": "=New Lead Assigned \nName: {{ $('Webhook').item.json.body.data.fields[0].value }}\nLead Type: {{ $('AI Agent').item.json.output }}\nCity: {{ $('Webhook').item.json.body.data.fields[3].value }}\nAssigned To: {{ $('Edit Fields2').item.json.sales_person }}\nEmail: {{ $('Create a task2').item.json.assignee.name }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        1920,
+        48
+      ],
+      "id": "f303f27a-b625-441b-b2ff-1f1544c0dac7",
+      "name": "Send a message6",
+      "webhookId": "717f547c-fc7b-4728-a227-031c2a895d5b",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "StAWCKDhKZerOLu9",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1flBtJMDikQRxRyYlT98YM0PVnEXg4I4psxIcJi2afFg",
+          "mode": "list",
+          "cachedResultName": "lead score details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1flBtJMDikQRxRyYlT98YM0PVnEXg4I4psxIcJi2afFg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1flBtJMDikQRxRyYlT98YM0PVnEXg4I4psxIcJi2afFg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "sales person": "={{ $('Edit Fields').item.json.sales_person }}",
+            "lead type": "={{ $('AI Agent').item.json.output }}",
+            "name ": "={{ $('Webhook').item.json.body.data.fields[0].value }}",
+            "email": "={{ $('Webhook').item.json.body.data.fields[1].value }}",
+            "phone": "={{ $('Webhook').item.json.body.data.fields[2].value }}",
+            "company": "={{ $('Webhook').item.json.body.data.fields[4].value }}",
+            "date": "={{ $('Webhook').item.json.body.data.fields[6].value }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name ",
+              "displayName": "name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead type",
+              "displayName": "lead type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sales person",
+              "displayName": "sales person",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2096,
+        -304
+      ],
+      "id": "116fc105-375b-4f71-9658-4af8e574b772",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o10OGF3i2mV3urzQ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1flBtJMDikQRxRyYlT98YM0PVnEXg4I4psxIcJi2afFg",
+          "mode": "list",
+          "cachedResultName": "lead score details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1flBtJMDikQRxRyYlT98YM0PVnEXg4I4psxIcJi2afFg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1flBtJMDikQRxRyYlT98YM0PVnEXg4I4psxIcJi2afFg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "sales person": "={{ $('Edit Fields1').item.json.sales_person }}",
+            "lead type": "={{ $('AI Agent').item.json.output }}",
+            "date": "={{ $('Webhook').item.json.body.data.fields[6].value }}",
+            "company": "={{ $('Webhook').item.json.body.data.fields[4].value }}",
+            "phone": "={{ $('Webhook').item.json.body.data.fields[2].value }}",
+            "email": "={{ $('Webhook').item.json.body.data.fields[1].value }}",
+            "name ": "={{ $('Webhook').item.json.body.data.fields[0].value }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name ",
+              "displayName": "name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead type",
+              "displayName": "lead type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sales person",
+              "displayName": "sales person",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2096,
+        -128
+      ],
+      "id": "4d0a8c16-8060-4acf-933c-0a6cc26f4723",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o10OGF3i2mV3urzQ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1flBtJMDikQRxRyYlT98YM0PVnEXg4I4psxIcJi2afFg",
+          "mode": "list",
+          "cachedResultName": "lead score details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1flBtJMDikQRxRyYlT98YM0PVnEXg4I4psxIcJi2afFg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1flBtJMDikQRxRyYlT98YM0PVnEXg4I4psxIcJi2afFg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "sales person": "={{ $('Edit Fields2').item.json.sales_person }}",
+            "lead type": "={{ $('AI Agent').item.json.output }}",
+            "date": "={{ $('Webhook').item.json.body.data.fields[6].value }}",
+            "company": "={{ $('Webhook').item.json.body.data.fields[4].value }}",
+            "phone": "={{ $('Webhook').item.json.body.data.fields[2].value }}",
+            "name ": "={{ $('Webhook').item.json.body.data.fields[0].value }}",
+            "email": "={{ $('Webhook').item.json.body.data.fields[1].value }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name ",
+              "displayName": "name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead type",
+              "displayName": "lead type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sales person",
+              "displayName": "sales person",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2112,
+        48
+      ],
+      "id": "4b8304f7-e843-48ca-aafb-7f30d5660506",
+      "name": "Append row in sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o10OGF3i2mV3urzQ",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "validate data": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "validate data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a task": {
+      "main": [
+        [
+          {
+            "node": "Move a task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a task1": {
+      "main": [
+        [
+          {
+            "node": "Move a task1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a task2": {
+      "main": [
+        [
+          {
+            "node": "Move a task2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message3": {
+      "main": [
+        []
+      ]
+    },
+    "Move a task": {
+      "main": [
+        [
+          {
+            "node": "Send a message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move a task1": {
+      "main": [
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move a task2": {
+      "main": [
+        [
+          {
+            "node": "Send a message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create a task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Create a task1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Create a task2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message4": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message5": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message6": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet3": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "b6d38c13-ad85-415f-a960-1a44bd4e66d5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3e9bc5f31543b38f3f3e621629a57de9364a6484f5dca267a394baeed0e6ebe5"
+  },
+  "nodeGroups": [],
+  "id": "OoQs9YAd5F7NwjoG",
+  "tags": []
+}
