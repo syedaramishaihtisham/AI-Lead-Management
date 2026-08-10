@@ -2,36 +2,38 @@
 
 ![n8n](https://img.shields.io/badge/n8n-Automation-orange)
 ![OpenAI](https://img.shields.io/badge/OpenAI-AI-green)
-![Asana](https://img.shields.io/badge/Asana-Task%20Management-red)
+![Google Sheets](https://img.shields.io/badge/Google-Sheets-blue)
 ![Slack](https://img.shields.io/badge/Slack-Notifications-purple)
-![Google Sheets](https://img.shields.io/badge/Google%20Sheets-Data%20Storage-blue)
+![Asana](https://img.shields.io/badge/Asana-Task%20Management-red)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-An AI-powered lead management workflow built with **n8n**, **OpenAI**, **Google Sheets**, **Slack**, and **Asana** to automate lead validation, scoring, assignment, and follow-up.
+An AI-powered lead management workflow built with **n8n**, **OpenAI**, **Google Sheets**, **Slack**, and **Asana** to automate lead processing, city-based sales assignment, task creation, and notifications.
 
 ---
 
 # 📌 Overview
 
-This workflow automates the lead management process from receiving a new lead to assigning the appropriate sales action.
+This workflow automates the lead management process from receiving a new lead to assigning it to the appropriate salesperson based on the lead's city.
 
-The automation validates incoming lead information, uses AI to analyze and score the lead, routes the lead according to its result, creates follow-up tasks in Asana, updates Google Sheets, and sends notifications through Slack.
+The workflow validates incoming lead data, retrieves existing information from Google Sheets, uses an AI Agent to analyze the lead, and then routes the lead through different paths according to its city.
 
-The workflow helps reduce manual lead processing and ensures that qualified leads are handled quickly and consistently.
+Each city-based path assigns the lead to the appropriate salesperson and automatically creates a follow-up task in Asana, sends a Slack notification, and records the lead information in Google Sheets.
+
+This reduces manual lead assignment and helps ensure that leads are quickly directed to the correct salesperson.
 
 ---
 
 # ✨ Features
 
 - 🤖 AI-powered lead analysis
-- 📊 Automatic lead scoring
 - ✅ Lead data validation
-- 🔀 Intelligent lead routing
-- 👥 HR/Sales approval workflow
+- 📊 Google Sheets lead management
+- 🏙️ City-based lead routing
+- 👤 Automatic salesperson assignment
 - 📋 Automatic Asana task creation
 - 💬 Slack notifications
-- 📑 Google Sheets lead tracking
-- ⚡ Automated lead management process
+- 📑 Automatic Google Sheets updates
+- ⚡ Automated lead management workflow
 
 ---
 
@@ -40,27 +42,31 @@ The workflow helps reduce manual lead processing and ensures that qualified lead
 ```text
 New Lead
    ↓
+Webhook
+   ↓
 Validate Lead Data
    ↓
 Retrieve Lead Information
    ↓
 AI Lead Analysis
    ↓
-Lead Scoring
-   ↓
-Route Lead
-   ├── High Priority → Sales Task
-   ├── Medium Priority → Follow-up Task
-   └── Low Priority → Nurture/Review
-   ↓
-Asana Task Creation
-   ↓
-Slack Notification
-   ↓
-Google Sheets Update
-   ↓
-Lead Follow-up
+City-Based Routing
+   ├── City Path → Assigned Salesperson
+   ├── City Path → Assigned Salesperson
+   └── City Path → Assigned Salesperson
+            ↓
+       Create Asana Task
+            ↓
+       Move/Update Task
+            ↓
+       Slack Notification
+            ↓
+       Google Sheets Update
+            ↓
+        Lead Follow-up
 ```
+
+Each routing path is configured for a specific city and salesperson.
 
 ---
 
@@ -139,20 +145,21 @@ ai-lead-management/
 1. Download or clone this repository.
 2. Import `workflow.json` into n8n.
 3. Configure the required credentials.
-4. Connect your Google Sheets account.
-5. Configure OpenAI.
+4. Connect Google Sheets.
+5. Configure the OpenAI credentials.
 6. Connect Slack.
 7. Connect Asana.
-8. Update the required fields and conditions.
-9. Execute the workflow.
+8. Configure the city-based routing and salesperson assignments.
+9. Update the required fields and conditions.
+10. Execute the workflow.
 
 ---
 
 # 🔐 Credentials
 
-This repository does **not** contain private API keys, passwords, access tokens, or other sensitive credentials.
+This repository does not contain private API keys, passwords, access tokens, or other sensitive credentials.
 
-Before running the workflow, configure your own credentials in n8n.
+Configure your own credentials inside n8n before running the workflow.
 
 ---
 
@@ -161,3 +168,4 @@ Before running the workflow, configure your own credentials in n8n.
 This project is licensed under the MIT License.
 
 ⭐ If you found this project useful, consider giving it a star!
+
